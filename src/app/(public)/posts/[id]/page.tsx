@@ -5,6 +5,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { format } from "date-fns";
 import { ja } from "date-fns/locale";
 
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import rehypeHighlight from "rehype-highlight";
+import "highlight.js/styles/github.css"; // コードハイライト用のスタイル
+
 type Params = {
   params: Promise<{ id: string }>;
 };
@@ -32,7 +37,20 @@ export default async function PostPage({ params }: Params) {
           </div>
           <CardTitle className="text-3xl font-bold">{post.title}</CardTitle>
         </CardHeader>
-        <CardContent>{post.content}</CardContent>
+        <CardContent>
+          <CardContent>
+            <div className="prose">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                rehypePlugins={[rehypeHighlight]}
+                skipHtml={false} // HTMLスキップを無効化
+                unwrapDisallowed={true} // Markdownの改行を解釈
+              >
+                {post.content}
+              </ReactMarkdown>
+            </div>
+          </CardContent>
+        </CardContent>
       </Card>
     </div>
   );
