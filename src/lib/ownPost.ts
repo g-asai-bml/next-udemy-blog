@@ -1,6 +1,25 @@
 import { prisma } from "@/lib/prisma";
+import { Post } from "@/types/post";
 
-export async function getOwnPosts(userId: string) {
+export type PostListItem = {
+  id: string;
+  title: string;
+  published: boolean;
+  updatedAt: Date;
+};
+
+export type PostDetail = {
+  id: string;
+  title: string;
+  content: string;
+  topImage: string;
+  author: string;
+  published: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export async function getOwnPosts(userId: string): Promise<PostListItem[]> {
   return await prisma.post.findMany({
     where: {
       authorId: userId,
@@ -17,7 +36,7 @@ export async function getOwnPosts(userId: string) {
   });
 }
 
-export async function getOwnPost(userId: string, postId: string) {
+export async function getOwnPost(userId: string, postId: string): Promise<Post> {
   return await prisma.post.findFirst({
     where: {
       AND: [{ authorId: userId }, { id: postId }],

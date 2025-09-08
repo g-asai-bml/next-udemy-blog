@@ -2,8 +2,9 @@ export type Post = {
   id: string;
   title: string;
   content: string;
-  topImage: string | null;
+  topImage: string | undefined;
   createdAt: Date;
+  published: boolean;
   author: {
     name: string;
   };

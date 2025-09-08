@@ -12,7 +12,7 @@ export default async function DashBoardPage() {
     throw new Error("不正なリクエストです。");
   }
 
-  const posts: { id: string; title: string; published: string; updatedAt: string }[] = await getOwnPosts(userId);
+  const posts = await getOwnPosts(userId);
 
   return (
     <div className="p-4">
