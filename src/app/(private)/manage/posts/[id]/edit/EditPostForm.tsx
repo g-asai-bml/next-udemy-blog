@@ -19,7 +19,7 @@ type EditPostFormProps = {
     id: string;
     title: string;
     content: string;
-    topImage?: string;
+    topImage: string | null;
     published: boolean;
   };
 };

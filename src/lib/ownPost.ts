@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { Post } from "@/types/post";
 
 export type PostListItem = {
   id: string;
@@ -36,7 +35,7 @@ export async function getOwnPosts(userId: string): Promise<PostListItem[]> {
   });
 }
 
-export async function getOwnPost(userId: string, postId: string): Promise<Post> {
+export async function getOwnPost(userId: string, postId: string) {
   return await prisma.post.findFirst({
     where: {
       AND: [{ authorId: userId }, { id: postId }],
