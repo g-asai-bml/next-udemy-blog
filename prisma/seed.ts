@@ -8,7 +8,7 @@ async function main() {
   await prisma.post.deleteMany();
   await prisma.user.deleteMany();
 
-  const hashedPassword = await bycypt.hash("passwoed123", 12);
+  const hashedPassword = await bycypt.hash("password123", 12);
 
   // ダミー画像URL
   const dummyImages = ["https://picsum.photos/seed/post1/600/400", "https://picsum.photos/seed/post2/600/400"];

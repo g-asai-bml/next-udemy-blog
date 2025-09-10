@@ -1,6 +1,6 @@
 "use server";
 import { postSchema } from "@/validations/post";
-import { saveImage } from "@/lib/utils/image";
+import { saveImage } from "@/utils/image";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";

@@ -17,7 +17,7 @@ export default async function PrivateHeader() {
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
-                  <Link href="dashboard" className="font-bold text-xl">
+                  <Link href="/dashboard" className="font-bold text-xl">
                     管理ページ
                   </Link>
                 </NavigationMenuLink>

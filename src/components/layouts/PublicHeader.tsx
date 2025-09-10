@@ -12,7 +12,7 @@ export default function PublicHeader() {
             <NavigationMenuList>
               <NavigationMenuItem>
                 <NavigationMenuLink asChild>
-                  <Link href="dashboard" className="font-bold text-xl">
+                  <Link href="/dashboard" className="font-bold text-xl">
                     Blog
                   </Link>
                 </NavigationMenuLink>
